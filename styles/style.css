@@ -1,0 +1,327 @@
+/* General style */
+:root {
+    --primary-dark-color: #242424;
+    --primary-light-color: #D4F5F5;
+
+    --yellow-color: #FFCD37;
+    --dark-blue-color: #112A46;
+    --red-color: #B23A48;
+    --green-color: #338600;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+
+    background-color: var(--primary-dark-color);
+    color: var(--primary-light-color);
+}
+
+a {
+    color: var(--primary-light-color);
+    text-decoration: none;
+    font-weight: normal;
+}
+
+a:hover {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+header,
+main,
+#footerUp,
+#footerDown {
+    padding: 0px 80px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+a,
+p,
+input,
+textarea,
+body {
+    font-size: 16px;
+}
+
+.blackBG {
+    background-color: var(--primary-dark-color);
+}
+
+.whiteBG {
+    background-color: var(--primary-light-color);
+}
+
+.yellowBG {
+    background-color: var(--yellow-color);
+}
+
+.greenBG {
+    background-color: var(--green-color);
+}
+
+.darkBlueBG {
+    background-color: var(--dark-blue-color);
+}
+
+.redBG {
+    background-color: var(--red-color);
+}
+
+.blackText {
+    color: var(--primary-dark-color);
+}
+
+.whiteText {
+    color: var(--primary-light-color);
+}
+
+.logo {
+    width: 110px;
+    height: auto;
+}
+
+.icon {
+    width: 20px;
+}
+
+.currentPage {
+    text-decoration: underline;
+}
+
+
+/* Header */
+#headerWrapper {
+    padding: 20px 80px;
+}
+
+#headerLinksRight {
+    display: flex;
+    flex-direction: row;
+
+    gap: 30px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#hamburgerIcon {
+    width: 60px;
+    cursor: pointer;
+
+    display: none;
+}
+
+/* Hamburger menu */
+#hamburgerWrapper {
+    position: fixed;
+    z-index: 10000;
+
+    left: 0px;
+    top: 0px;
+
+    width: 150px;
+    height: 100%;
+
+    border-right: 2px solid var(--primary-light-color);
+}
+
+#hamburgerMenu {
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px;
+    height: 100%;
+
+    justify-content: space-between;
+}
+
+#hamburgerDiv {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: end;
+
+    gap: 10px;
+}
+
+#hamburgerLinks {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+#hamburgerLinks a {
+    text-align: left;
+
+    width: 100%;
+    font-size: 18px !important;
+
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--primary-light-color);
+}
+
+#hamburgerLinks a:hover {
+    text-decoration: none !important;
+    font-weight: normal !important;
+}
+
+#xButtonHamburger {
+    width: 30px;
+    cursor: pointer;
+}
+
+#hamburgerLogo {
+    width: 100%;
+}
+
+/* Footer */
+#footerWrapper {
+    margin-top: 80px;
+}
+
+#footerUp {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 50px 0px;
+}
+
+.footerCard {
+    width: 45%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.footerCardContents {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    border-top: solid 2px #242424;
+    border-bottom: solid 2px #242424;
+    padding: 15px 0px;
+    row-gap: 15px;
+}
+
+
+#footerMediaContents a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 45%;
+}
+
+#footerNavContents a {
+    width: 45%;
+}
+
+#footerDownWrapper {
+    text-align: center;
+    padding: 20px 0px;
+}
+
+/* Media */
+@media (max-width: 815px) {
+
+    /* General */
+    header,
+    main,
+    #footerUp,
+    #footerDown {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    h3 {
+        font-size: 14px;
+    }
+
+    a,
+    p,
+    textarea,
+    input,
+    body {
+        font-size: 12px;
+    }
+
+    /* Header */
+    header {
+        padding: 20px 0px;
+    }
+
+    #headerWrapper {
+        padding: 0px 20px;
+    }
+
+    #hamburgerIcon {
+        display: flex;
+    }
+
+    #headerLinksRight {
+        display: none;
+    }
+
+    /* Footer */
+    #footerUp {
+        flex-direction: column;
+        padding: 50px 0px;
+
+        gap: 30px;
+    }
+
+    .footerCard {
+        width: 80%;
+    }
+
+    #footerDownWrapper {
+        text-align: center;
+        padding: 15px 0px;
+    }
+
+}

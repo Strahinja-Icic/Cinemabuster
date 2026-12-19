@@ -1,0 +1,105 @@
+/* Menjajuca slika */
+#hero-banner {
+    margin: auto;
+    margin-top: 30px;
+    position: relative;
+
+    width: calc(100vw - 160px);
+    height: calc((100vw - 160px)/19 * 5);
+
+    overflow: hidden;
+    background-color: black;
+}
+
+.bg-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#dugmiciHero {
+    width: 100%;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0px 20px;
+    margin-top: calc(100%/19*2.5 - 25px);
+}
+
+#levoHero {
+    z-index: 101;
+}
+
+.dugmeHero {
+    width: 50px;
+    cursor: pointer;
+}
+
+#desnoHero {
+    transform: scale(-1, 1);
+}
+
+/* Main */
+#films {
+    margin-top: 30px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 35px;
+    row-gap: 30px;
+}
+
+.filmCard {
+    width: 160px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+
+    cursor: pointer;
+    gap: 5px;
+}
+
+.filmCard:hover {
+    font-weight: normal !important;
+}
+
+.filmImage {
+    width: 100%;
+    height: 230px;
+
+    border-radius: 15px;
+}
+
+.filmName {
+    font-size: 18px !important;
+}
+
+/* Media */
+
+@media (max-width: 815px) {
+    #hero-banner {
+
+        width: 100vw;
+        height: calc(100vw/1.77);
+
+        overflow: hidden;
+        background-color: black;
+    }
+
+    #dugmiciHero {
+        margin-top: calc(100%/3.54 - 25px);
+    }
+}

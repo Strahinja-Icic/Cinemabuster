@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaBuster</title>
+
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/onama.css">
+    <link rel="stylesheet" href="./styles/kontakt.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="headerWrapper" class="yellowBG">
+        <header>
+            <img src="./icons/hamburger.svg" alt="HamburgerMeni" id="hamburgerIcon">
+
+            <a href="./index.html">
+                <img src="./img/Logo_dark.png" alt="Logo" class="logo" id="headerLogo">
+            </a>
+
+            <div id="headerLinksRight">
+                <a href="./kontakt.html" class="blackText currentPage">Kontakt</a>
+                <a href="./onama.html" class="blackText">O nama</a>
+                <a href="./index.html" class="blackText">U bioskopu</a>
+                <a href="./uskoro.html" class="blackText">Uskoro</a>
+            </div>
+        </header>
+    </div>
+
+    <div id="hamburgerWrapper" class="darkBlueBG">
+        <div id="hamburgerMenu">
+            <div id="hamburgerDiv">
+                <img src="./icons/xButton.svg" alt="X dugme" id="xButtonHamburger">
+
+                <div id="hamburgerLinks">
+                    <a href="./index.html" class="whiteText hamburgerLink">U bioskopu</a>
+                    <a href="./uskoro.html" class="whiteText hamburgerLink">Uskoro</a>
+                    <a href="./onama.html" class="whiteText hamburgerLink">O nama</a>
+                    <a href="./kontakt.html" class="whiteText hamburgerLink">Kontakt</a>
+                </div>
+            </div>
+
+            <a href="./index.html">
+                <img src="./img/Logo_light.png" alt="Logo" class="logo" id="hamburgerLogo">
+            </a>
+        </div>
+    </div>
+
+    <img src="./img/PlaceholderHero.png" alt="hero" id="hero-banner">
+
+    <div id="mainWrapper">
+        <main>
+            <div id="text">
+                <h1>
+                    Kontaktirajte nas
+                </h1>
+
+                <p>
+                    Ukoliko imate pitanja vezana za rezervaciju karata ili ostale stvari kontaktirajte nas i rado ćemo
+                    vam odgovoriti!
+                </p>
+            </div>
+
+            <form action="#" id="inputForm">
+                <div id="contactInputs">
+                    <input type="text" id="nameInput" placeholder="Ime" class="contactInput darkBlueBG whiteText">
+
+                    <input type="text" id="surnameInput" placeholder="Prezime"
+                        class="contactInput darkBlueBG whiteText">
+
+                    <input type="email" id="emailInput" required placeholder="E-pošta*"
+                        class="contactInput darkBlueBG whiteText">
+
+                    <input type="text" id="topicInput" required placeholder="Naslov poruke*"
+                        class="contactInput darkBlueBG whiteText">
+
+                    <textarea id="messageInput" required placeholder="Poruka*"
+                        class="contactInput darkBlueBG whiteText"></textarea>
+                </div>
+
+                <div id="contactButtons">
+                    <button type="submit" class="greenBG whiteText contactButton" id="sendButton">
+                        Pošalji
+                    </button>
+
+                    <button type="reset" class="redBG whiteText contactButton" id="resetButton">
+                        Resetuj polja za unos
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <div id="footerWrapper">
+        <footer>
+            <div id="footerUpWrapper" class="yellowBG">
+                <div id="footerUp">
+                    <div class="footerCard" id="footerMedia">
+                        <h2 class="blackText">
+                            Pratite nas
+                        </h2>
+
+                        <div class="footerCardContents" id="footerMediaContents">
+                            <a href="#" class="blackText">
+                                <img src="./icons/youtube.svg" alt="YoutubeIkona" class="icon">
+                                Youtube
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/tiktok.svg" alt="TikTokIkona" class="icon">
+                                TikTok
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/instagram.svg" alt="InstagramIkona" class="icon">
+                                Instagram
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/facebook.svg" alt="FacebookIkona" class="icon">
+                                Facebook
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="./index.html">
+                        <img src="./img/Logo_dark.png" alt="Logo" class="logo" id="footerLogo">
+                    </a>
+
+                    <div class="footerCard" id="footerheader">
+                        <h2 class="blackText">
+                            Navigacija
+                        </h2>
+
+                        <div class="footerCardContents" id="footerNavContents">
+                            <a href="./kontakt.html" class="footerNavLink blackText currentPage">Kontakt</a>
+                            <a href="./onama.html" class="footerNavLink blackText">O nama</a>
+                            <a href="./index.html" class="footerNavLink blackText">U bioskopu</a>
+                            <a href="./uskoro.html" class="footerNavLink blackText">Uskoro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="footerDownWrapper" class="whiteText blackBG">
+                <div id="footerDown">
+                    &copy; CinemaBuster 2026
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./scripts/script.js"></script>
+</body>
+
+</html>

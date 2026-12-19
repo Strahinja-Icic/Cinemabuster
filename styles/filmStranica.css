@@ -1,0 +1,61 @@
+#infoTop {
+    display: flex;
+    gap: 20px;
+}
+
+#infoRight {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#filmInformation {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#filmImage {
+    width: 160px !important;
+    height: 230px !important;
+
+    background-color: gray;
+}
+
+#filmAppointments {
+    margin-top: 55px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+.filmDate {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.filmTimes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 30px;
+}
+
+.appointmentCard {
+    text-align: center;
+    padding: 20px 40px;
+
+    border: 2px solid var(--primary-light-color);
+    border-radius: 10px;
+
+}
+
+.appointmentCard p {
+    color: rgba(212, 245, 245, 0.8);
+    font-weight: normal;
+}

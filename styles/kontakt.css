@@ -1,0 +1,57 @@
+#text  {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+#inputForm {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+#contactInputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contactInput, .contactButton {
+    font-family: "Inter", sans-serif;
+    text-align: center;
+    width: 100%;
+    padding: 15px 15px;
+
+    border: 2px solid var(--primary-light-color);
+    border-radius: 15px;
+}
+
+#messageInput {
+    resize: none;
+    text-align: left;
+    
+    width: 100%;
+    height: 200px;
+}
+
+#contactButtons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.contactButton {
+    width: 49%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#sendButton:hover {
+    background-color: #255f01;
+}
+
+#resetButton:hover {
+    background-color: #7a2831;
+}

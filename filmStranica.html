@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaBuster</title>
+
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/filmStranica.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="headerWrapper" class="yellowBG">
+        <header>
+            <img src="./icons/hamburger.svg" alt="HamburgerMeni" id="hamburgerIcon">
+
+            <a href="./index.html">
+                <img src="./img/Logo_dark.png" alt="Logo" class="logo" id="headerLogo">
+            </a>
+
+            <div id="headerLinksRight">
+                <a href="./kontakt.html" class="blackText">Kontakt</a>
+                <a href="./onama.html" class="blackText">O nama</a>
+                <a href="./index.html" class="blackText">U bioskopu</a>
+                <a href="./uskoro.html" class="blackText">Uskoro</a>
+            </div>
+        </header>
+    </div>
+
+    <div id="hamburgerWrapper" class="darkBlueBG">
+        <div id="hamburgerMenu">
+            <div id="hamburgerDiv">
+                <img src="./icons/xButton.svg" alt="X dugme" id="xButtonHamburger">
+
+                <div id="hamburgerLinks">
+                    <a href="./index.html" class="whiteText hamburgerLink">U bioskopu</a>
+                    <a href="./uskoro.html" class="whiteText hamburgerLink">Uskoro</a>
+                    <a href="./onama.html" class="whiteText hamburgerLink">O nama</a>
+                    <a href="./kontakt.html" class="whiteText hamburgerLink">Kontakt</a>
+                </div>
+            </div>
+
+            <a href="./index.html">
+                <img src="./img/Logo_light.png" alt="Logo" class="logo" id="hamburgerLogo">
+            </a>
+        </div>
+    </div>
+
+    <div id="mainWrapper">
+        <main>
+            <div id="filmInformation">
+                <div id="infoTop">
+                    <img src="./img/AngryBirds.jpg" alt="Slika filma" id="filmImage">
+
+                    <div id="infoRight">
+                        <h2 id="filmName">
+                            Ime filma
+                        </h2>
+
+                        <p>
+                            Godina: <span id="filmYear">2006</span>
+                        </p>
+
+                        <p>
+                            Zemlja: <span id="filmCountry">Srbija</span>
+                        </p>
+
+                        <p>
+                            Žanr: <span id="filmGenre">Animirani</span>
+                        </p>
+
+                        <p>
+                            Originalni naslov: <span id="filmOGTitle">Film name</span>
+                        </p>
+
+                        <p>
+                            Reditelji: <span id="filmDirectors">Pera Peric</span>
+                        </p>
+                    </div>
+                </div>
+
+                <p id="filmDescription">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas dolores ab reprehenderit
+                    praesentium fugiat eum esse eligendi nihil voluptatibus alias maxime neque vero, quod, nulla rem
+                    iure ad maiores veritatis nisi, ratione omnis. Alias, dolore?
+                </p>
+            </div>
+
+            <div id="filmAppointments">
+                <div class="filmDate">
+                    <h2>
+                        Subota 19.12.2026.
+                    </h2>
+
+                    <div class="filmTimes">
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                12:00
+                            </h2>
+
+                            <p>
+                                Sala 3
+                            </p>
+                        </div>
+
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                14:30
+                            </h2>
+
+                            <p>
+                                Sala 1
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filmDate">
+                    <h2>
+                        Ponedeljak 21.12.2026.
+                    </h2>
+
+                    <div class="filmTimes">
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                11:30
+                            </h2>
+
+                            <p>
+                                Sala 2
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filmDate">
+                    <h2>
+                        utorak 27.12.2026.
+                    </h2>
+
+                    <div class="filmTimes">
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                12:00
+                            </h2>
+
+                            <p>
+                                Sala 3
+                            </p>
+                        </div>
+
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                16:00
+                            </h2>
+
+                            <p>
+                                Sala 2
+                            </p>
+                        </div>
+
+                        <div class="appointmentCard darkBlueBG">
+                            <h2>
+                                18:30
+                            </h2>
+
+                            <p>
+                                Sala 3
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="footerWrapper">
+        <footer>
+            <div id="footerUpWrapper" class="yellowBG">
+                <div id="footerUp">
+                    <div class="footerCard" id="footerMedia">
+                        <h2 class="blackText">
+                            Pratite nas
+                        </h2>
+
+                        <div class="footerCardContents" id="footerMediaContents">
+                            <a href="#" class="blackText">
+                                <img src="./icons/youtube.svg" alt="YoutubeIkona" class="icon">
+                                Youtube
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/tiktok.svg" alt="TikTokIkona" class="icon">
+                                TikTok
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/instagram.svg" alt="InstagramIkona" class="icon">
+                                Instagram
+                            </a>
+
+                            <a href="#" class="blackText">
+                                <img src="./icons/facebook.svg" alt="FacebookIkona" class="icon">
+                                Facebook
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="./index.html">
+                        <img src="./img/Logo_dark.png" alt="Logo" class="logo" id="footerLogo">
+                    </a>
+
+                    <div class="footerCard" id="footerheader">
+                        <h2 class="blackText">
+                            Navigacija
+                        </h2>
+
+                        <div class="footerCardContents" id="footerNavContents">
+                            <a href="./kontakt.html" class="footerNavLink blackText">Kontakt</a>
+                            <a href="./onama.html" class="footerNavLink blackText">O nama</a>
+                            <a href="./index.html" class="footerNavLink blackText">U bioskopu</a>
+                            <a href="./uskoro.html" class="footerNavLink blackText">Uskoro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="footerDownWrapper" class="whiteText blackBG">
+                <div id="footerDown">
+                    &copy; CinemaBuster 2026
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="./scripts/script.js"></script>
+</body>
+
+</html>
