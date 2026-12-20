@@ -1,103 +1,51 @@
-import { Slajd, MobilnaRezolucija, UcitajFilmoveUElement, UpisiFilmUMemoriju } from "../module.js";
+import { Slajd, MobilnaRezolucija, UcitajFilmoveUElement, PomeriSlajdove, VeziFilmSaElementom } from "../module.js";
 import { filmovi } from '../filmoviPocetna.js';
 
 const dugmeLevo = document.getElementById("levoHero");
 const dugmeDesno = document.getElementById("desnoHero");
 
 const filmDrzac = document.getElementById("films");
+const slajdDrzac = document.getElementById("hero-banner");
 
-const slajdovi = [
-    new Slajd(filmovi[0], './img/Desktop/AngryBirds.jpg', './img/Mobile/AngryBirds.jpg'),
-    new Slajd(filmovi[1], './img/Desktop/Hokus.jpg', './img/Mobile/Hokus.jpg'),
-    new Slajd(filmovi[2], './img/Desktop/Minotaur.jpg', './img/Mobile/Minotaur.jpg')
+// Informacije za slajdove
+let slajdovi = [
+    new Slajd(null, 0, filmovi[9], './img/Desktop/Dzumandzi.jpg', './img/Mobile/Dzumandzi.jpg'),
+    new Slajd(null, 100, filmovi[1], './img/Desktop/Hokus.jpg', './img/Mobile/Hokus.jpg'),
+    new Slajd(null, 200, filmovi[2], './img/Desktop/Minotaur.jpg', './img/Mobile/Minotaur.jpg'),
+    new Slajd(null, 300, filmovi[10], './img/Desktop/Pepeljuga.jpg', './img/Mobile/Pepeljuga.jpg'),
+    new Slajd(null, 400, filmovi[6], './img/Desktop/Dina.jpg', './img/Mobile/Dina.jpg'),
+    new Slajd(null, 500, filmovi[3], './img/Desktop/Osvetnici.jpg', './img/Mobile/Osvetnici.jpg')
 ];
 
-let htmlSlajdovi = [
-    document.getElementById('slide-a'),
-    document.getElementById('slide-b')
-];
+// Kreiranje slajdova
+for (let i = 0; i < slajdovi.length; i++) {
+    let elSlajd = document.createElement("a");
+
+    elSlajd.className = "bg-slide";
+    elSlajd.href = "./filmStranica.html";
+
+    elSlajd.style.transform = `translateX(${slajdovi[i].transX}%)`;
+
+    if (MobilnaRezolucija())
+        elSlajd.style.backgroundImage = `url(${slajdovi[i].mobilnaSlikaFilma})`;
+    else
+        elSlajd.style.backgroundImage = `url(${slajdovi[i].desktopSlikaFilma})`;
+
+    slajdovi[i].element = slajdDrzac.appendChild(elSlajd);
+    VeziFilmSaElementom(slajdovi[i].element, slajdovi[i].film);
+}
 
 let trenutniIndex = 0;
 
-// Postaviti inicijalno stanje za slajdove, prvi slajd se vidi dok je drugi van ekrana
-if (MobilnaRezolucija())
-    htmlSlajdovi[0].style.backgroundImage = `url('${slajdovi[0].mobilnaSlikaFilma}')`;
-else
-    htmlSlajdovi[0].style.backgroundImage = `url('${slajdovi[0].desktopSlikaFilma}')`;
-
-htmlSlajdovi[0].style.transform = 'translateX(0%)';
-htmlSlajdovi[1].style.transform = 'translateX(100%)';
-
-let dozvoliPomeranje = true; // Sluzi da korisnik ne pomera stalno slajdove pre nego sto se zavrsi tranzicija
-
-function pomeriSlajd(desno) {
-    if (dozvoliPomeranje)
-        dozvoliPomeranje = false;
-    else
-        return;
-
-    let sledeciIndeks;
-
-    if (desno) {
-        sledeciIndeks = (trenutniIndex + 1) % slajdovi.length;
-    }
-    else {
-        sledeciIndeks = (trenutniIndex - 1);
-
-        if (sledeciIndeks < 0)
-            sledeciIndeks = slajdovi.length - 1;
-        else
-            sledeciIndeks %= slajdovi.length
-    }
-
-    const trenutniSlajd = htmlSlajdovi[0];
-    const sledeciSlajd = htmlSlajdovi[1];
-
-    // Sledeci slajd stavljamo van ekrana
-    sledeciSlajd.style.transition = 'none';
-    if (MobilnaRezolucija())
-        sledeciSlajd.style.backgroundImage = `url('${slajdovi[sledeciIndeks].mobilnaSlikaFilma}')`;
-    else
-        sledeciSlajd.style.backgroundImage = `url('${slajdovi[sledeciIndeks].desktopSlikaFilma}')`;
-
-    
-
-    if (desno)
-        sledeciSlajd.style.transform = 'translateX(100%)';
-    else
-        sledeciSlajd.style.transform = 'translateX(-100%)';
-
-    // Tera browser da proracuna pozicije slajdova
-    void sledeciSlajd.offsetWidth;
-
-    // Pomeramo oba slajda na levo sa tranzicijom
-    const transitionStyle = 'transform 0.8s ease-in-out';
-    trenutniSlajd.style.transition = transitionStyle;
-    sledeciSlajd.style.transition = transitionStyle;
-
-    sledeciSlajd.style.transform = 'translateX(0%)';
-    if (desno)
-        trenutniSlajd.style.transform = 'translateX(-100%)';
-    else
-        trenutniSlajd.style.transform = 'translateX(100%)';
-
-    // Menjamo reference ka slajdovima za sledece pomeranje
-    htmlSlajdovi = [sledeciSlajd, trenutniSlajd];
-    trenutniIndex = sledeciIndeks;
-
-    // Omogucavamo ponovo okretanje slajda nakon jedne sekunde
-    setTimeout(function () {
-        dozvoliPomeranje = true;
-    }, 1000);
-}
-
-setInterval(pomeriSlajd, 7000, true);
+setInterval(function () {
+    trenutniIndex = PomeriSlajdove(true, trenutniIndex, slajdovi);
+}, 8000);
 
 dugmeDesno.addEventListener("click", function () {
-    pomeriSlajd(true);
+    trenutniIndex = PomeriSlajdove(true, trenutniIndex, slajdovi);
 });
 dugmeLevo.addEventListener("click", function () {
-    pomeriSlajd(false);
+    trenutniIndex = PomeriSlajdove(false, trenutniIndex, slajdovi);
 });
 
 UcitajFilmoveUElement(filmDrzac, filmovi);

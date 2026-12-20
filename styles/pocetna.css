@@ -13,13 +13,18 @@
 
 .bg-slide {
     position: absolute;
+
     top: 0;
     left: 0;
+
     width: 100%;
     height: 100%;
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
+    transition: transform 0.8s ease-in-out;
 }
 
 #dugmiciHero {
@@ -34,7 +39,7 @@
     margin-top: calc(100%/19*2.5 - 25px);
 }
 
-#levoHero {
+#levoHero, #desnoHero {
     z-index: 101;
 }
 

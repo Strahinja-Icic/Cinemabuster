@@ -1,8 +1,14 @@
 export class Slajd {
-    constructor(film, desktopSlikaFilma, mobilnaSlikaFilma) {
-        this.film = film;     // instanca klase Film
+    constructor(element, transX, film, desktopSlikaFilma, mobilnaSlikaFilma) {
+        this.element = element;     // Element slajda
+        this.transX = transX;   // Pozicija slajda
+        this.film = film;
+        
         this.desktopSlikaFilma = desktopSlikaFilma;     // Putanja do slike
         this.mobilnaSlikaFilma = mobilnaSlikaFilma;     // Putanja do slike
+
+        if (element != null)
+            VeziFilmSaElementom(element, film);
     }
 }
 
@@ -57,13 +63,44 @@ export function UcitajFilmoveUElement(element, filmovi) {
     }
 }
 
-export function UpisiFilmUMemoriju(film)
-{
+export function UpisiFilmUMemoriju(film) {
     sessionStorage.setItem("Izabranfilm", JSON.stringify(film));
 }
 
 export function VeziFilmSaElementom(element, film) {
-    element.addEventListener("click", function(){
+    element.addEventListener("click", function () {
         UpisiFilmUMemoriju(film);
     });
+}
+
+export function PogledajSlajd(indeks, nizSlajdova) {
+    nizSlajdova[indeks].element.style.transform = `translateX(0%)`;
+    nizSlajdova[indeks].transX = 0;
+
+    for (let i = 0; i < nizSlajdova.length; i++) {
+        if (i == indeks)
+            continue;
+
+        nizSlajdova[i].element.style.transform = `translateX(${(i - indeks) * 100}%)`;
+        nizSlajdova[i].transX = (i - indeks) * 100;
+    }
+}
+
+export function PomeriSlajdove(desno, trenutniIndeks, nizSlajdova) {
+    let sledeciIndeks;
+
+    if (desno)
+        sledeciIndeks = (trenutniIndeks + 1) % nizSlajdova.length;
+    else
+    {
+        sledeciIndeks = trenutniIndeks - 1;
+
+        if (sledeciIndeks < 0)
+            sledeciIndeks = nizSlajdova.length - 1;
+        else
+            sledeciIndeks %= nizSlajdova.length;
+    }
+
+    PogledajSlajd(sledeciIndeks, nizSlajdova);
+    return sledeciIndeks;
 }
