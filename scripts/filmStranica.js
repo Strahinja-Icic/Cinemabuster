@@ -10,6 +10,8 @@ let filmReditelji = document.getElementById("filmDirectors");
 
 let filmOpis = document.getElementById("filmDescription");
 
+let filmTermini = document.getElementById("filmAppointments");
+
 console.log(film);
 
 setTimeout(function () {
@@ -32,6 +34,18 @@ setTimeout(function () {
             if (i != film.reditelji.length - 1)
                 filmReditelji.innerHTML += ', ';
         }
+    }
+
+    if (film.id > 11)
+    {
+        filmTermini.innerHTML = "";
+
+        let h2 = document.createElement("h2");
+
+        h2.className = "whiteText";
+        h2.innerHTML = "Nema dostupnih projekcija.";
+
+        filmTermini.appendChild(h2);
     }
 
 }, 50);

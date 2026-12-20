@@ -3,7 +3,7 @@ export class Slajd {
         this.element = element;     // Element slajda
         this.transX = transX;   // Pozicija slajda
         this.film = film;
-        
+
         this.desktopSlikaFilma = desktopSlikaFilma;     // Putanja do slike
         this.mobilnaSlikaFilma = mobilnaSlikaFilma;     // Putanja do slike
 
@@ -73,6 +73,26 @@ export function VeziFilmSaElementom(element, film) {
     });
 }
 
+export function KreirajSlajdove(slajdoviNiz, drzacSlajdova) {
+    for (let i = 0; i < slajdoviNiz.length; i++) {
+        let elSlajd = document.createElement("a");
+
+        elSlajd.className = "bg-slide";
+        elSlajd.href = "./filmStranica.html";
+
+        elSlajd.style.transform = `translateX(${slajdoviNiz[i].transX}%)`;
+
+        if (MobilnaRezolucija())
+            elSlajd.style.backgroundImage = `url(${slajdoviNiz[i].mobilnaSlikaFilma})`;
+        else
+            elSlajd.style.backgroundImage = `url(${slajdoviNiz[i].desktopSlikaFilma})`;
+
+        slajdoviNiz[i].element = drzacSlajdova.appendChild(elSlajd);
+        VeziFilmSaElementom(slajdoviNiz[i].element, slajdoviNiz[i].film);
+    }
+
+}
+
 export function PogledajSlajd(indeks, nizSlajdova) {
     nizSlajdova[indeks].element.style.transform = `translateX(0%)`;
     nizSlajdova[indeks].transX = 0;
@@ -91,8 +111,7 @@ export function PomeriSlajdove(desno, trenutniIndeks, nizSlajdova) {
 
     if (desno)
         sledeciIndeks = (trenutniIndeks + 1) % nizSlajdova.length;
-    else
-    {
+    else {
         sledeciIndeks = trenutniIndeks - 1;
 
         if (sledeciIndeks < 0)

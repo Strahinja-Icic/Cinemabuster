@@ -1,4 +1,4 @@
-import { Slajd, MobilnaRezolucija, UcitajFilmoveUElement, PomeriSlajdove, VeziFilmSaElementom } from "../module.js";
+import { Slajd, UcitajFilmoveUElement, PomeriSlajdove, KreirajSlajdove } from "../module.js";
 import { filmovi } from '../filmoviPocetna.js';
 
 const dugmeLevo = document.getElementById("levoHero");
@@ -17,23 +17,7 @@ let slajdovi = [
     new Slajd(null, 500, filmovi[3], './img/Desktop/Osvetnici.jpg', './img/Mobile/Osvetnici.jpg')
 ];
 
-// Kreiranje slajdova
-for (let i = 0; i < slajdovi.length; i++) {
-    let elSlajd = document.createElement("a");
-
-    elSlajd.className = "bg-slide";
-    elSlajd.href = "./filmStranica.html";
-
-    elSlajd.style.transform = `translateX(${slajdovi[i].transX}%)`;
-
-    if (MobilnaRezolucija())
-        elSlajd.style.backgroundImage = `url(${slajdovi[i].mobilnaSlikaFilma})`;
-    else
-        elSlajd.style.backgroundImage = `url(${slajdovi[i].desktopSlikaFilma})`;
-
-    slajdovi[i].element = slajdDrzac.appendChild(elSlajd);
-    VeziFilmSaElementom(slajdovi[i].element, slajdovi[i].film);
-}
+KreirajSlajdove(slajdovi, slajdDrzac);
 
 let trenutniIndex = 0;
 

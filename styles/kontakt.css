@@ -6,6 +6,18 @@
     margin-bottom: 30px;
 }
 
+#contactIcons {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+#contactIcons div {
+    display: flex;
+    gap: 5px;
+}
+
 #inputForm {
     display: flex;
     flex-direction: column;
