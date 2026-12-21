@@ -1,7 +1,6 @@
 export class Slajd {
-    constructor(element, transX, film, desktopSlikaFilma, mobilnaSlikaFilma) {
+    constructor(element, film, desktopSlikaFilma, mobilnaSlikaFilma) {
         this.element = element;     // Element slajda
-        this.transX = transX;   // Pozicija slajda
         this.film = film;
 
         this.desktopSlikaFilma = desktopSlikaFilma;     // Putanja do slike
@@ -9,11 +8,13 @@ export class Slajd {
 
         if (element != null)
             VeziFilmSaElementom(element, film);
+        else
+            console.warn("Nije dat element za koji ce biti vezan film");
     }
 }
 
 export class Film {
-    constructor(id, slika, ime, trajanje, godina, zemlja, zanr, ogNaslov, reditelji, opis) {
+    constructor(id, slika, ime, trajanje, godina, zemlja, zanr, ogNaslov, reditelji, opis, termini, stranica) {
         this.id = id;   // Brojcani id filma
         this.slika = slika;     // String sa putanjom do slike
         this.ime = ime;     // String sa imenom filma
@@ -24,6 +25,16 @@ export class Film {
         this.ogNaslov = ogNaslov;   // Originalni naslov filma (string)
         this.reditelji = reditelji;     // Reditelji filma (niz sa stringovima)
         this.opis = opis;   // Opis filma (string)
+        this.termini = termini;     // Niz objekata termin
+        this.stranica = stranica;    // String koji govori na kojoj stranici film treba da se nalazi
+    }
+}
+
+export class Termin {
+    constructor(datum, sala)
+    {
+        this.datum = datum;     // Date objekat
+        this.sala = sala;   // Broj
     }
 }
 
@@ -80,7 +91,7 @@ export function KreirajSlajdove(slajdoviNiz, drzacSlajdova) {
         elSlajd.className = "bg-slide";
         elSlajd.href = "./filmStranica.html";
 
-        elSlajd.style.transform = `translateX(${slajdoviNiz[i].transX}%)`;
+        elSlajd.style.transform = `translateX(${i * 100}%)`;
 
         if (MobilnaRezolucija())
             elSlajd.style.backgroundImage = `url(${slajdoviNiz[i].mobilnaSlikaFilma})`;
@@ -122,4 +133,33 @@ export function PomeriSlajdove(desno, trenutniIndeks, nizSlajdova) {
 
     PogledajSlajd(sledeciIndeks, nizSlajdova);
     return sledeciIndeks;
+}
+
+export function PocetnaIUskoroStranica(nizSlajdova, filmovi) {
+    const dugmeLevo = document.getElementById("levoHero");
+    const dugmeDesno = document.getElementById("desnoHero");
+
+    const filmDrzac = document.getElementById("films");
+    const slajdDrzac = document.getElementById("hero-banner");
+
+    sessionStorage.setItem("trenutniIndex", "0");
+
+    KreirajSlajdove(nizSlajdova, slajdDrzac);
+
+    if (nizSlajdova.length == 1)
+        document.getElementById("dugmiciHero").style.display = "none";
+    else {
+        setInterval(function () {
+            sessionStorage.setItem("trenutniIndex", String(PomeriSlajdove(true, parseInt(sessionStorage.getItem("trenutniIndex")), nizSlajdova)));
+        }, 8000);
+
+        dugmeDesno.addEventListener("click", function () {
+            sessionStorage.setItem("trenutniIndex", String(PomeriSlajdove(true, parseInt(sessionStorage.getItem("trenutniIndex")), nizSlajdova)));
+        });
+        dugmeLevo.addEventListener("click", function () {
+            sessionStorage.setItem("trenutniIndex", String(PomeriSlajdove(false, parseInt(sessionStorage.getItem("trenutniIndex")), nizSlajdova)));
+        });
+    }
+
+    UcitajFilmoveUElement(filmDrzac, filmovi);
 }
