@@ -104,7 +104,22 @@ export function VeziFilmSaElementom(element, redniBRFilma) {
 }
 
 export function KreirajSlajdove(slajdoviNiz, drzacSlajdova) {
+    if (slajdoviNiz.length == 0) {
+        console.error("Funkciji KreirajSlajdove je prosledjen niz slajdova koji ima duzinu 0");
+        return;
+    }
+    else if (slajdoviNiz == null) {
+        console.error("Funkciji KreirajSlajdove nije prosledjen niz slajdova");
+        return;
+    }
+
     for (let i = 0; i < slajdoviNiz.length; i++) {
+        if (!slajdoviNiz[i] instanceof Slajd) {
+            console.warn(slajdoviNiz[i]);
+            console.warn("Nije instanca klase Slajd");
+            continue;
+        }
+
         let elSlajd = document.createElement("a");
 
         elSlajd.className = "bg-slide";
