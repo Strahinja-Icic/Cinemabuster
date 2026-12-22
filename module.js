@@ -1,15 +1,13 @@
 export class Slajd {
-    constructor(element, film, desktopSlikaFilma, mobilnaSlikaFilma) {
+    constructor(element, idFilma, desktopSlikaFilma, mobilnaSlikaFilma) {
         this.element = element;     // Element slajda
-        this.film = film;
+        this.film = idFilma;
 
         this.desktopSlikaFilma = desktopSlikaFilma;     // Putanja do slike
         this.mobilnaSlikaFilma = mobilnaSlikaFilma;     // Putanja do slike
 
         if (element != null)
             VeziFilmSaElementom(element, film);
-        else
-            console.warn("Nije dat element za koji ce biti vezan film");
     }
 }
 
@@ -25,16 +23,37 @@ export class Film {
         this.ogNaslov = ogNaslov;   // Originalni naslov filma (string)
         this.reditelji = reditelji;     // Reditelji filma (niz sa stringovima)
         this.opis = opis;   // Opis filma (string)
-        this.termini = termini;     // Niz objekata termin
+        this.termini = termini;     // Niz objekata Termin
         this.stranica = stranica;    // String koji govori na kojoj stranici film treba da se nalazi
     }
 }
 
 export class Termin {
-    constructor(datum, sala)
-    {
+    constructor(datum, sala) {
         this.datum = datum;     // Date objekat
         this.sala = sala;   // Broj
+    }
+
+    static NadjiNajranijiTermin(nizTermina) {
+        let datumIndx = 0;
+
+        for (let i = 0; i < nizTermina.length; i++) {
+            if (nizTermina[i].datum.getTime() < nizTermina[datumIndx].datum.getTime())
+                datumIndx = i;
+        }
+
+        return datumIndx;
+    }
+
+    static NadjiNajkasnijiTermin(nizTermina) {
+        let datumIndx = 0;
+
+        for (let i = 0; i < nizTermina.length; i++) {
+            if (nizTermina[i].datum.getTime() > nizTermina[datumIndx].datum.getTime())
+                datumIndx = i;
+        }
+
+        return datumIndx;
     }
 }
 
@@ -69,18 +88,18 @@ export function UcitajFilmoveUElement(element, filmovi) {
 
         film.appendChild(imeFilma);
 
-        VeziFilmSaElementom(film, filmovi[i]);
+        VeziFilmSaElementom(film, filmovi[i].id);
         element.appendChild(film);
     }
 }
 
-export function UpisiFilmUMemoriju(film) {
-    sessionStorage.setItem("Izabranfilm", JSON.stringify(film));
+export function UpisiFilmUMemoriju(redniBRFilma) {
+    sessionStorage.setItem("Izabranfilm", String(redniBRFilma));
 }
 
-export function VeziFilmSaElementom(element, film) {
+export function VeziFilmSaElementom(element, redniBRFilma) {
     element.addEventListener("click", function () {
-        UpisiFilmUMemoriju(film);
+        UpisiFilmUMemoriju(redniBRFilma);
     });
 }
 
@@ -105,6 +124,11 @@ export function KreirajSlajdove(slajdoviNiz, drzacSlajdova) {
 }
 
 export function PogledajSlajd(indeks, nizSlajdova) {
+    if (sessionStorage.getItem("dozvoliPomeranjeSlajda") == "false")
+        return;
+
+    sessionStorage.setItem("dozvoliPomeranjeSlajda", "false");
+
     nizSlajdova[indeks].element.style.transform = `translateX(0%)`;
     nizSlajdova[indeks].transX = 0;
 
@@ -115,9 +139,16 @@ export function PogledajSlajd(indeks, nizSlajdova) {
         nizSlajdova[i].element.style.transform = `translateX(${(i - indeks) * 100}%)`;
         nizSlajdova[i].transX = (i - indeks) * 100;
     }
+
+    setTimeout(function () {
+        sessionStorage.setItem("dozvoliPomeranjeSlajda", "true");
+    }, 900);
 }
 
 export function PomeriSlajdove(desno, trenutniIndeks, nizSlajdova) {
+    if (sessionStorage.getItem("dozvoliPomeranjeSlajda") == "false")
+        return trenutniIndeks;
+
     let sledeciIndeks;
 
     if (desno)
@@ -143,6 +174,7 @@ export function PocetnaIUskoroStranica(nizSlajdova, filmovi) {
     const slajdDrzac = document.getElementById("hero-banner");
 
     sessionStorage.setItem("trenutniIndex", "0");
+    sessionStorage.setItem("dozvoliPomeranjeSlajda", "true");
 
     KreirajSlajdove(nizSlajdova, slajdDrzac);
 

@@ -1,24 +1,48 @@
-import { Film } from './module.js';
+import { Film, Termin } from './module.js';
+
+export function PronadjiFilm(id_ime)
+{
+    if (typeof id_ime == "string")
+    {
+        for (let i = 0; i < filmovi.length; i++)
+        {
+            if (filmovi[i].ime == id_ime)
+                return filmovi[i];
+
+            return null;
+        }
+    }
+    else if (typeof id_ime == "number")
+        {
+        for (let i = 0; i < filmovi.length; i++)
+        {
+            if (filmovi[i].id == id_ime)
+                return filmovi[i];
+
+            return null;
+        }
+    }
+}
 
 export const filmovi = [
     new Film(0, "./img/MacakUSesiru.jpg", "Mačak u Šeširu", 115, 2026, "SAD", "Animirani", "The Cat in the Hat",
         ["Alessandro Carloni", "Erica Rivinoja"],
         "Animirana savremena interpretacija klasika dr. Seusa donosi sasvim novu epsku avanturu u kojoj vladaju nestašluk, čarolija i razigranost. Kada u dom dvoje dece neočekivano uđe ekscentrični i šarmantno nepredvidivi Mačak u šeširu, njihov miran dan se pretvara u živahnu avanturu ispunjenu čudesima, haosom i maštovitim iznenađenjima. Svojim nepodopštinama i neiscrpnom domišljatošću preokreće svet naglavačke, a usred šarenog meteža deca otkrivaju snagu kreativnosti, hrabrosti i zajedništva.",
-        null,
+        [new Termin(new Date(2026, 11, 19, 15, 30), 3), new Termin(new Date(2025, 11, 19, 15, 30), 1), new Termin(new Date(2027, 11, 19, 15, 30), 1), new Termin(new Date(2026, 11, 26, 15, 30), 1), new Termin(new Date(2026, 11, 26, 13, 0), 2)],
         "pocetna"
     ),
 
     new Film(1, "./img/Hokus.jpg", "Hokus: Magično Kraljevstvo", 110, 2026, "SAD", "Fantazija", "Hexed",
         ["Jason Hand", "Josie Trinidad", "Fawn Veerasunthorn"],
         "Impulsivna i neobična tinejdžerka po imenu Bili otkriva tajne magične moći koje je, jednom kada se oslobode, odvode na avanturu punu spektakularnih prizora, iz mirnog predgrađa u prostrano kraljevstvo veštica zvano Hokus. Prinuđena da udruži snage sa svojom opreznom majkom Alis, zajedno otkrivaju porodične tajne koje mogu zauvek promeniti svet veštica.",
-        null,
+        [new Termin(new Date(2026, 11, 19, 17, 0), 3), new Termin(new Date(2026, 11, 22, 9, 0), 1)],
         "pocetna"
     ),
 
     new Film(2, "./img/Minotaur.jpg", "Minotaur", 141, 2026, "FRA, DEU", "Drama", "Minotaur",
         ["Dmitriy Mazurov", "Iris Lebedeva", "Boris Kudrin", "Yuriy Zavalnyouk", "Varvara Shmykova"],
         "Život visokopozicioniranog direktora, koji je pažljivo držao pod kontrolom, počinje da se raspada kada se profesionalne krize, globalni haos i bračna izdaja udruže, gurajući ga ka opasnoj tački pucanja.",
-        null,
+        [new Termin(new Date(2026, 11, 19, 17, 0), 1), new Termin(new Date(2026, 11, 22, 9, 0), 2)],
         "pocetna"
     ),
 

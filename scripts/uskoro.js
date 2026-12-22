@@ -3,8 +3,8 @@ import { filmovi } from '../filmovi.js';
 
 // Informacije za slajdove
 let slajdovi = [
-    new Slajd(null, filmovi[12], './img/Desktop/AngryBirds.jpg', './img/Mobile/AngryBirds.jpg'),
-    new Slajd(null, filmovi[14], './img/Desktop/MisijaBozic.jpg', './img/Mobile/MisijaBozic.jpg'),
+    new Slajd(null, 12, './img/Desktop/AngryBirds.jpg', './img/Mobile/AngryBirds.jpg'),
+    new Slajd(null, 14, './img/Desktop/MisijaBozic.jpg', './img/Mobile/MisijaBozic.jpg'),
 ];
 
 let prikazaniFilmovi = [];
